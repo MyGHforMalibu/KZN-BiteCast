@@ -77,7 +77,7 @@ class SocialBatchExtraction(BaseModel):
 # ---------------------------------------------------------------------------
 # 3. Live Ingestion: YouTube Data API v3 + Local RSS Feeds
 # ---------------------------------------------------------------------------
-def fetch_youtube_reports(api_key: str, query: str = "KZN fishing OR Umkomaas OR Winkelspruit OR sardine run", hours_back: int = 48) -> List[str]:
+def fetch_youtube_reports(api_key: str, query: str = "KZN fishing OR Umkomaas OR Kingfisher report OR Durban Fishing OR Blue Lagoon OR KZN Shad Run OR Winkelspruit OR sardine run", hours_back: int = 48) -> List[str]:
     published_after = (datetime.now(timezone.utc) - timedelta(hours=hours_back)).strftime("%Y-%m-%dT%H:%M:%SZ")
     url = "https://www.googleapis.com/youtube/v3/search"
     params = {

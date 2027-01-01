@@ -329,9 +329,11 @@ def main():
         print("No YOUTUBE_API_KEY found; skipping YouTube fetch.")
 
     # 2. Fetch live RSS feeds (e.g., The Sardine News)
-    rss_feeds = [
+        rss_feeds = [
         "https://thesardine.co.za/feed/",
+        "https://www.kingfisher.co.za/feed/",
     ]
+
     print("Fetching live KZN RSS feeds...")
     raw_posts.extend(fetch_rss_reports(rss_feeds))
 

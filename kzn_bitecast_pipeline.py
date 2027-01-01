@@ -338,7 +338,7 @@ def main():
     print(f"Parsing {len(raw_posts)} live social/RSS items with Gemini...")
     extracted_reports = parse_social_posts(raw_posts)
 
-        all_spots = list(KZN_SPOTS) + load_discovered_spots()
+    all_spots = list(KZN_SPOTS) + load_discovered_spots()
     all_spots = discover_new_spots(extracted_reports, all_spots)
 
     print(f"Fetching live Open-Meteo marine & weather conditions for {len(all_spots)} spots...")

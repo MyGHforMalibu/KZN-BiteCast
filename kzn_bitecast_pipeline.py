@@ -185,6 +185,95 @@ def parse_social_posts(raw_posts: List[str]) -> List[dict]:
     )
     return json.loads(response.text).get("reports", [])
 
+DISCOVERED_FILE = "discovered_spots.json"
+
+class DiscoveredSpot(BaseModel):
+    name: str
+    lat: float = Field(description="Latitude in decimal degrees (negative for South)")
+    lng: float = Field(description="Longitude in decimal degrees (positive for East)")
+    aliases: List[str] = Field(default_factory=list)
+    primary: List[str] = Field(default_factory=list)
+
+class DiscoveredBatch(BaseModel):
+    spots: List[DiscoveredSpot]
+
+
+def load_discovered_spots() -> List[dict]:
+    if not os.path.exists(DISCOVERED_FILE):
+        return []
+    try:
+        with open(DISCOVERED_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def discover_new_spots(reports: List[dict], existing_spots: List[dict]) -> List[dict]:
+    # Collect all known names & aliases so we don't duplicate spots
+    known_terms = set()
+    for s in existing_spots:
+        known_terms.add(s["name"].lower())
+        for a in s.get("aliases", []):
+            known_terms.add(a.lower())
+
+    new_candidates = []
+    for r in reports:
+        loc = (r.get("location") or "").strip()
+        loc_low = loc.lower()
+        if not loc or loc_low in {"kzn", "kwazulu-natal", "kwazulu natal"}:
+            continue
+        if not any(term in loc_low or loc_low in term for term in known_terms):
+            new_candidates.append(f"{loc} (species: {', '.join(r.get('species', []))})")
+
+    if not new_candidates:
+        return existing_spots
+
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    prompt = (
+        "Return approximate coastal surf/launch lat/lng coordinates and target species "
+        "ONLY for genuine KwaZulu-Natal coastal fishing spots from this list. "
+        "Skip inland towns or non-KZN places (like Knysna or Cape Town).\n\n"
+        + "\n".join(new_candidates)
+    )
+
+    try:
+        res = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_schema=DiscoveredBatch,
+                temperature=0.0,
+            ),
+        )
+        found = json.loads(res.text).get("spots", [])
+    except Exception as e:
+        print(f"Auto-discovery skipped due to error: {e}")
+        return existing_spots
+
+    saved_extra = load_discovered_spots()
+    for sp in found:
+        # Sanity check: must be inside the KZN coast bounding box
+        if not (-31.3 <= sp["lat"] <= -26.7 and 30.0 <= sp["lng"] <= 33.1):
+            continue
+        if any(sp["name"].lower() in t or t in sp["name"].lower() for t in known_terms):
+            continue
+        new_entry = {
+            "name": sp["name"],
+            "lat": round(sp["lat"], 2),
+            "lng": round(sp["lng"], 2),
+            "aliases": [a.lower() for a in sp.get("aliases", [])] + [sp["name"].lower()],
+            "primary": sp.get("primary", [])[:3] or ["Shad", "Kob"],
+        }
+        saved_extra.append(new_entry)
+        existing_spots.append(new_entry)
+        known_terms.add(sp["name"].lower())
+
+    with open(DISCOVERED_FILE, "w", encoding="utf-8") as f:
+        json.dump(saved_extra, f, indent=2)
+
+    return existing_spots
 
 # ---------------------------------------------------------------------------
 # 6. Calculate Bite Score Using Spot Aliases
@@ -249,9 +338,13 @@ def main():
     print(f"Parsing {len(raw_posts)} live social/RSS items with Gemini...")
     extracted_reports = parse_social_posts(raw_posts)
 
-    print("Fetching live Open-Meteo marine & weather conditions...")
+        all_spots = list(KZN_SPOTS) + load_discovered_spots()
+    all_spots = discover_new_spots(extracted_reports, all_spots)
+
+    print(f"Fetching live Open-Meteo marine & weather conditions for {len(all_spots)} spots...")
     spots_output = []
-    for spot in KZN_SPOTS:
+    for spot in all_spots:
+
         conditions = fetch_spot_conditions(spot["lat"], spot["lng"])
         bite_score = calculate_bite_score(spot, conditions, extracted_reports)
         spots_output.append({

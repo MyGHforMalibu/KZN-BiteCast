@@ -198,6 +198,19 @@
         time: 'Latest run'
       };
     }
+    
+    function updateSpeciesDropdown() {
+      const select = document.getElementById('speciesFilter');
+      const current = select.value;
+      const allSpecies = new Set();
+      spotsData.forEach(s => (s.species || []).forEach(sp => allSpecies.add(sp)));
+
+      select.innerHTML = '<option value="ALL">All Target Species</option>' +
+    [...allSpecies].sort().map(sp => `<option value="${sp}">${sp}</option>`).join('');
+      if ([...allSpecies].includes(current) || current === 'ALL') {
+      select.value = current;
+  }
+}
 
     function updateDashboard() {
       const filter = document.getElementById('speciesFilter').value;
@@ -283,6 +296,7 @@
       }
     }
 
+    updateSpeciesDropdown();
     updateDashboard();
     loadLiveDashboardData();
   </script>

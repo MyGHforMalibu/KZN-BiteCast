@@ -334,7 +334,7 @@ def main():
         "https://www.kingfisher.co.za/feed/",
     ]
 
-    print("Fetching live KZN RSS feeds...")
+        print("Fetching live KZN RSS feeds...")
     raw_posts.extend(fetch_rss_reports(rss_feeds))
 
     print(f"Parsing {len(raw_posts)} live social/RSS items with Gemini...")

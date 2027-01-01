@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T21:50:16.298235+00:00",
+  "generated_at": "2027-01-01T21:57:13.377025+00:00",
   "spots": [
     {
       "name": "Sodwana Bay / Mapelane",
@@ -155,7 +155,7 @@
         "Humpback Whale"
       ],
       "bait_or_lure": null,
-      "summary": "A severely ill humpback whale is currently being monitored in the Knysna Estuary by NSRI, SANParks, and marine scientists.",
+      "summary": "A severely ill humpback whale was reported in the Knysna Estuary, prompting assessment by marine scientists and vets.",
       "confidence": 0.95
     },
     {
@@ -165,48 +165,29 @@
         "Bull Shark"
       ],
       "bait_or_lure": null,
-      "summary": "A brown water warning has been issued for KZN following Christmas rains, with caution advised regarding bull shark hazards.",
+      "summary": "A brown water warning highlighted increased bull shark hazards following Christmas rains and dam spills.",
       "confidence": 0.85
     },
     {
       "category": "Catch",
-      "location": "Richards Bay",
+      "location": "Richards Bay to Port Shepstone and Umkomaas",
       "species": [
         "Shad"
       ],
       "bait_or_lure": "moving-bait",
-      "summary": "Big green shad are actively being caught across KwaZulu-Natal from Richards Bay to Port Shepstone and Umkomaas Pier.",
-      "confidence": 0.9
-    },
-    {
-      "category": "Catch",
-      "location": "Port Shepstone",
-      "species": [
-        "Shad"
-      ],
-      "bait_or_lure": "moving-bait",
-      "summary": "Big green shad are firing from Richards Bay down to Port Shepstone and Umkomaas Pier in December 2026.",
-      "confidence": 0.9
-    },
-    {
-      "category": "Catch",
-      "location": "Umkomaas",
-      "species": [
-        "Shad"
-      ],
-      "bait_or_lure": "moving-bait",
-      "summary": "Shad fishing is firing at Umkomaas Pier with anglers using moving-bait tactics.",
+      "summary": "Big green shad are firing across KwaZulu-Natal from Richards Bay to Port Shepstone and Umkomaas Pier in December 2026.",
       "confidence": 0.9
     },
     {
       "category": "Catch",
       "location": "KwaZulu-Natal",
       "species": [
-        "Bronze Bream"
+        "Bronze Bream",
+        "Bluefish"
       ],
       "bait_or_lure": null,
-      "summary": "Bronze bream are being targeted from rocky ledges, estuaries, and offshore ski-boats across KwaZulu-Natal and the Wild Coast.",
-      "confidence": 0.85
+      "summary": "Bronze bream fishing guide highlighting white water ledges and appropriate baits across KwaZulu-Natal.",
+      "confidence": 0.8
     },
     {
       "category": "Catch",
@@ -218,7 +199,7 @@
         "Couta"
       ],
       "bait_or_lure": null,
-      "summary": "Sodwana Bay at Jesser Point serves as a premier subtropical destination for targeting marlin, sailfish, tuna, and couta.",
+      "summary": "Sodwana Bay Jesser Point noted as a premier subtropical surf-launch destination for marlin, sailfish, tuna, and couta.",
       "confidence": 0.9
     }
   ]

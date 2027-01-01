@@ -328,13 +328,13 @@ def main():
     else:
         print("No YOUTUBE_API_KEY found; skipping YouTube fetch.")
 
-    # 2. Fetch live RSS feeds (e.g., The Sardine News)
-        rss_feeds = [
+    # 2. Fetch live RSS feeds (e.g., The Sardine News & The Kingfisher)
+    rss_feeds = [
         "https://thesardine.co.za/feed/",
         "https://www.kingfisher.co.za/feed/",
     ]
 
-        print("Fetching live KZN RSS feeds...")
+    print("Fetching live KZN RSS feeds...")
     raw_posts.extend(fetch_rss_reports(rss_feeds))
 
     print(f"Parsing {len(raw_posts)} live social/RSS items with Gemini...")
@@ -346,7 +346,6 @@ def main():
     print(f"Fetching live Open-Meteo marine & weather conditions for {len(all_spots)} spots...")
     spots_output = []
     for spot in all_spots:
-
         conditions = fetch_spot_conditions(spot["lat"], spot["lng"])
         bite_score = calculate_bite_score(spot, conditions, extracted_reports)
         spots_output.append({

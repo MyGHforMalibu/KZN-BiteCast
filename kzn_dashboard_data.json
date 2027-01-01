@@ -1,0 +1,205 @@
+{
+  "generated_at": "2027-01-01T20:13:15.527994+00:00",
+  "spots": [
+    {
+      "name": "Sodwana Bay / Mapelane",
+      "lat": -27.54,
+      "lng": 32.68,
+      "primary": [
+        "Kingfish",
+        "Couta"
+      ],
+      "score": 81,
+      "conditions": {
+        "sst_c": 26.0,
+        "wave_height_m": 2.06,
+        "swell_height_m": 1.2,
+        "swell_period_s": 7.3,
+        "sea_level_msl_m": 0.42,
+        "wind_kmh": 23.5,
+        "wind_dir_deg": 166,
+        "pressure_hpa": 1016.8
+      }
+    },
+    {
+      "name": "Richards Bay (Naval Island)",
+      "lat": -28.8,
+      "lng": 32.09,
+      "primary": [
+        "Kob",
+        "Kingfish",
+        "Garrick"
+      ],
+      "score": 73,
+      "conditions": {
+        "sst_c": 26.1,
+        "wave_height_m": 1.52,
+        "swell_height_m": 1.3,
+        "swell_period_s": 5.7,
+        "sea_level_msl_m": 0.34,
+        "wind_kmh": 15.8,
+        "wind_dir_deg": 201,
+        "pressure_hpa": 1017.9
+      }
+    },
+    {
+      "name": "Ballito / Salt Rock",
+      "lat": -29.53,
+      "lng": 31.22,
+      "primary": [
+        "Shad",
+        "Bronze Bream"
+      ],
+      "score": 78,
+      "conditions": {
+        "sst_c": 24.7,
+        "wave_height_m": 1.58,
+        "swell_height_m": 1.14,
+        "swell_period_s": 5.45,
+        "sea_level_msl_m": 0.28,
+        "wind_kmh": 18.7,
+        "wind_dir_deg": 222,
+        "pressure_hpa": 1013.7
+      }
+    },
+    {
+      "name": "Durban (Blue Lagoon & Piers)",
+      "lat": -29.81,
+      "lng": 31.04,
+      "primary": [
+        "Garrick",
+        "Shad",
+        "Kob"
+      ],
+      "score": 85,
+      "conditions": {
+        "sst_c": 24.6,
+        "wave_height_m": 1.74,
+        "swell_height_m": 1.36,
+        "swell_period_s": 5.75,
+        "sea_level_msl_m": 0.27,
+        "wind_kmh": 14.2,
+        "wind_dir_deg": 218,
+        "pressure_hpa": 1018.8
+      }
+    },
+    {
+      "name": "Amanzimtoti / Winkelspruit",
+      "lat": -30.08,
+      "lng": 30.86,
+      "primary": [
+        "Shad",
+        "Garrick",
+        "Kob"
+      ],
+      "score": 78,
+      "conditions": {
+        "sst_c": 24.8,
+        "wave_height_m": 1.66,
+        "swell_height_m": 1.38,
+        "swell_period_s": 5.6,
+        "sea_level_msl_m": 0.26,
+        "wind_kmh": 17.3,
+        "wind_dir_deg": 219,
+        "pressure_hpa": 1013.5
+      }
+    },
+    {
+      "name": "Aliwal Shoal / Umkomaas",
+      "lat": -30.26,
+      "lng": 30.82,
+      "primary": [
+        "Couta",
+        "Kingfish",
+        "Shad"
+      ],
+      "score": 93,
+      "conditions": {
+        "sst_c": 24.9,
+        "wave_height_m": 1.72,
+        "swell_height_m": 1.34,
+        "swell_period_s": 5.7,
+        "sea_level_msl_m": 0.27,
+        "wind_kmh": 14.8,
+        "wind_dir_deg": 227,
+        "pressure_hpa": 1018.9
+      }
+    },
+    {
+      "name": "Margate / Port Edward",
+      "lat": -31.05,
+      "lng": 30.22,
+      "primary": [
+        "Shad",
+        "Garrick",
+        "Bronze Bream"
+      ],
+      "score": 78,
+      "conditions": {
+        "sst_c": 24.8,
+        "wave_height_m": 1.88,
+        "swell_height_m": 1.56,
+        "swell_period_s": 5.95,
+        "sea_level_msl_m": 0.2,
+        "wind_kmh": 18.0,
+        "wind_dir_deg": 229,
+        "pressure_hpa": 1012.0
+      }
+    }
+  ],
+  "reports": [
+    {
+      "category": "Wildlife",
+      "location": "Knysna Estuary",
+      "species": [
+        "Humpback Whale"
+      ],
+      "bait_or_lure": null,
+      "summary": "A severely ill humpback whale is in the Knysna Estuary while marine scientists and vets assess its condition.",
+      "confidence": 0.95
+    },
+    {
+      "category": "Wildlife",
+      "location": "KZN",
+      "species": [
+        "Bull Shark"
+      ],
+      "bait_or_lure": null,
+      "summary": "Bull shark hazards highlighted during post-Christmas brown water warnings and rain runoff.",
+      "confidence": 0.9
+    },
+    {
+      "category": "Catch",
+      "location": "Umkomaas",
+      "species": [
+        "Shad"
+      ],
+      "bait_or_lure": "moving-bait",
+      "summary": "Big green shad are firing across KwaZulu-Natal from Richards Bay to Port Shepstone and Umkomaas Pier.",
+      "confidence": 0.95
+    },
+    {
+      "category": "Catch",
+      "location": "KZN",
+      "species": [
+        "Bronze Bream"
+      ],
+      "bait_or_lure": null,
+      "summary": "Bronze bream fishing is popular across KZN white water ledges and rocky areas.",
+      "confidence": 0.9
+    },
+    {
+      "category": "Catch",
+      "location": "Sodwana Bay",
+      "species": [
+        "Marlin",
+        "Sailfish",
+        "Tuna",
+        "Couta"
+      ],
+      "bait_or_lure": null,
+      "summary": "Sodwana Bay at Jesser Point serves as a premier subtropical surf-launch destination for gamefish like marlin, sailfish, tuna, and couta.",
+      "confidence": 0.9
+    }
+  ]
+}

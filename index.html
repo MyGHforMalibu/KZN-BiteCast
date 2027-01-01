@@ -131,8 +131,8 @@
     </div>
   </main>
 
-  <script>
-    const spotsData = [
+    <script>
+    let spotsData = [
       { name: "Sodwana Bay / Mapelane", lat: -27.54, lng: 32.68, species: ["Kingfish", "Couta"], score: 88, water: "25.1°C • 1.2m", bait: "Live mackerel / Stickbait" },
       { name: "Richards Bay (Naval Island)", lat: -28.80, lng: 32.09, species: ["Kob", "Kingfish", "Garrick"], score: 82, water: "24.2°C • 1.1m", bait: "Live mullet / Chokka" },
       { name: "Ballito / Salt Rock", lat: -29.53, lng: 31.22, species: ["Shad", "Bronze Bream"], score: 79, water: "23.6°C • 1.5m", bait: "Sardine fillet / Prawn" },
@@ -155,13 +155,49 @@
 
     const map = L.map('map').setView([-29.45, 31.25], 7);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19,
-  attribution: '&copy; OpenStreetMap contributors'
-}).addTo(map);
-
-
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
 
     let markerLayer = L.layerGroup().addTo(map);
+
+    function suggestBait(speciesList = []) {
+      const joined = speciesList.join(' ').toLowerCase();
+      if (joined.includes('couta')) return 'Live mackerel / Duster';
+      if (joined.includes('kingfish')) return 'Live bait / Stickbait';
+      if (joined.includes('garrick')) return 'Live shad / Spoon';
+      if (joined.includes('kob')) return 'Chokka / Mullet';
+      if (joined.includes('bronze bream')) return 'Pink prawn / Crab';
+      if (joined.includes('shad')) return 'Pilchard / Fillet';
+      return 'Sardine / Lure';
+    }
+
+    function mapJsonSpot(spot) {
+      const cond = spot.conditions || {};
+      const temp = cond.sst_c != null ? `${cond.sst_c}°C` : 'N/A';
+      const swell = cond.swell_height_m != null ? `${cond.swell_height_m}m` : 'N/A';
+      const species = Array.isArray(spot.primary) && spot.primary.length ? spot.primary : (spot.species || ['Shad']);
+      return {
+        name: spot.name,
+        lat: spot.lat,
+        lng: spot.lng,
+        species,
+        score: spot.score ?? 0,
+        water: `${temp} • ${swell}`,
+        bait: spot.bait || suggestBait(species)
+      };
+    }
+
+    function mapJsonReport(rep) {
+      const speciesText = Array.isArray(rep.species) && rep.species.length ? ` (${rep.species.join(', ')})` : '';
+      return {
+        type: rep.category || 'Catch',
+        source: `AI Pipeline • ${Math.round((rep.confidence || 0.9) * 100)}%`,
+        loc: rep.location || 'KZN',
+        text: `${rep.summary || ''}${speciesText}`,
+        time: 'Latest run'
+      };
+    }
 
     function updateDashboard() {
       const filter = document.getElementById('speciesFilter').value;
@@ -172,7 +208,6 @@
       spotsData.forEach(spot => {
         if (filter !== 'ALL' && !spot.species.includes(filter)) return;
 
-        // Add map marker
         L.circleMarker([spot.lat, spot.lng], {
           radius: 9,
           fillColor: '#34d399',
@@ -181,7 +216,6 @@
           fillOpacity: 0.9
         }).bindPopup(`<b>${spot.name}</b><br/>Score: ${spot.score}%<br/>Species: ${spot.species.join(', ')}<br/>Bait: ${spot.bait}`).addTo(markerLayer);
 
-        // Add table row
         tbody.innerHTML += `
           <tr class="hover:bg-slate-800/40">
             <td class="py-2.5 font-medium text-slate-200">${spot.name}</td>
@@ -193,7 +227,6 @@
         `;
       });
 
-      // Add wildlife & shoal markers
       sightingsMarkers.forEach(m => {
         const color = m.type === 'Shoal' ? '#fbbf24' : '#38bdf8';
         L.circleMarker([m.lat, m.lng], {
@@ -233,7 +266,25 @@
       renderFeed();
     }
 
+    async function loadLiveDashboardData() {
+      try {
+        const res = await fetch(`./kzn_dashboard_data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.spots) && data.spots.length) {
+          spotsData = data.spots.map(mapJsonSpot);
+        }
+        if (Array.isArray(data.reports) && data.reports.length) {
+          feedData = data.reports.map(mapJsonReport);
+        }
+        updateDashboard();
+      } catch (err) {
+        console.warn('Using fallback dashboard data:', err);
+      }
+    }
+
     updateDashboard();
+    loadLiveDashboardData();
   </script>
 </body>
 </html>

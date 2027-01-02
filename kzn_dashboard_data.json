@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T03:16:36.765043+00:00",
+  "generated_at": "2027-01-02T20:52:26.391652+00:00",
   "spots": [
     {
       "name": "Sodwana Bay / Mapelane",
@@ -12,12 +12,12 @@
       "score": 93,
       "conditions": {
         "sst_c": 25.9,
-        "wave_height_m": 1.64,
-        "swell_height_m": 1.56,
-        "swell_period_s": 5.85,
-        "sea_level_msl_m": -0.13,
-        "wind_kmh": 14.5,
-        "wind_dir_deg": 205,
+        "wave_height_m": 1.26,
+        "swell_height_m": 1.18,
+        "swell_period_s": 6.25,
+        "sea_level_msl_m": 0.35,
+        "wind_kmh": 9.2,
+        "wind_dir_deg": 67,
         "pressure_hpa": 1017.9
       }
     },
@@ -30,16 +30,16 @@
         "Kingfish",
         "Garrick"
       ],
-      "score": 93,
+      "score": 85,
       "conditions": {
         "sst_c": 25.9,
-        "wave_height_m": 1.42,
-        "swell_height_m": 1.3,
-        "swell_period_s": 5.35,
-        "sea_level_msl_m": -0.15,
-        "wind_kmh": 12.8,
-        "wind_dir_deg": 246,
-        "pressure_hpa": 1018.4
+        "wave_height_m": 1.12,
+        "swell_height_m": 1.1,
+        "swell_period_s": 6.4,
+        "sea_level_msl_m": 0.27,
+        "wind_kmh": 3.2,
+        "wind_dir_deg": 308,
+        "pressure_hpa": 1017.7
       }
     },
     {
@@ -52,14 +52,14 @@
       ],
       "score": 90,
       "conditions": {
-        "sst_c": 24.6,
-        "wave_height_m": 1.36,
-        "swell_height_m": 1.12,
-        "swell_period_s": 5.3,
-        "sea_level_msl_m": -0.15,
-        "wind_kmh": 11.6,
-        "wind_dir_deg": 226,
-        "pressure_hpa": 1013.7
+        "sst_c": 24.7,
+        "wave_height_m": 1.02,
+        "swell_height_m": 0.84,
+        "swell_period_s": 8.25,
+        "sea_level_msl_m": 0.22,
+        "wind_kmh": 3.1,
+        "wind_dir_deg": 336,
+        "pressure_hpa": 1012.8
       }
     },
     {
@@ -73,14 +73,14 @@
       ],
       "score": 85,
       "conditions": {
-        "sst_c": 24.5,
-        "wave_height_m": 1.58,
-        "swell_height_m": 1.38,
-        "swell_period_s": 5.6,
-        "sea_level_msl_m": -0.13,
-        "wind_kmh": 10.7,
-        "wind_dir_deg": 230,
-        "pressure_hpa": 1018.7
+        "sst_c": 24.7,
+        "wave_height_m": 1.2,
+        "swell_height_m": 1.16,
+        "swell_period_s": 7.25,
+        "sea_level_msl_m": 0.21,
+        "wind_kmh": 3.1,
+        "wind_dir_deg": 357,
+        "pressure_hpa": 1017.7
       }
     },
     {
@@ -94,14 +94,14 @@
       ],
       "score": 90,
       "conditions": {
-        "sst_c": 24.7,
-        "wave_height_m": 1.46,
-        "swell_height_m": 1.28,
-        "swell_period_s": 5.55,
-        "sea_level_msl_m": -0.14,
-        "wind_kmh": 12.6,
-        "wind_dir_deg": 226,
-        "pressure_hpa": 1013.5
+        "sst_c": 24.8,
+        "wave_height_m": 1.14,
+        "swell_height_m": 1.1,
+        "swell_period_s": 7.1,
+        "sea_level_msl_m": 0.19,
+        "wind_kmh": 4.3,
+        "wind_dir_deg": 327,
+        "pressure_hpa": 1012.6
       }
     },
     {
@@ -116,13 +116,13 @@
       "score": 93,
       "conditions": {
         "sst_c": 24.8,
-        "wave_height_m": 1.5,
-        "swell_height_m": 1.28,
-        "swell_period_s": 5.5,
-        "sea_level_msl_m": -0.14,
-        "wind_kmh": 9.9,
-        "wind_dir_deg": 226,
-        "pressure_hpa": 1018.9
+        "wave_height_m": 1.2,
+        "swell_height_m": 1.12,
+        "swell_period_s": 7.3,
+        "sea_level_msl_m": 0.18,
+        "wind_kmh": 3.2,
+        "wind_dir_deg": 317,
+        "pressure_hpa": 1018.0
       }
     },
     {
@@ -134,16 +134,16 @@
         "Garrick",
         "Bronze Bream"
       ],
-      "score": 98,
+      "score": 90,
       "conditions": {
         "sst_c": 24.7,
-        "wave_height_m": 1.68,
-        "swell_height_m": 1.58,
-        "swell_period_s": 7.5,
-        "sea_level_msl_m": -0.21,
-        "wind_kmh": 13.4,
-        "wind_dir_deg": 237,
-        "pressure_hpa": 1011.6
+        "wave_height_m": 1.36,
+        "swell_height_m": 1.2,
+        "swell_period_s": 6.65,
+        "sea_level_msl_m": 0.13,
+        "wind_kmh": 4.5,
+        "wind_dir_deg": 16,
+        "pressure_hpa": 1011.1
       }
     }
   ],
@@ -155,7 +155,7 @@
         "Humpback Whale"
       ],
       "bait_or_lure": null,
-      "summary": "A severely ill humpback whale was reported in the Knysna Estuary, prompting assessment by marine scientists and authorities.",
+      "summary": "A severely ill humpback whale was reported in the Knysna Estuary, drawing attention from marine scientists and rescue teams.",
       "confidence": 0.95
     },
     {
@@ -165,48 +165,28 @@
         "Bull Shark"
       ],
       "bait_or_lure": null,
-      "summary": "A brown water warning highlighted increased bull shark hazards following heavy rains and dam spills along the KZN coast.",
+      "summary": "A brown water warning highlighted increased bull shark hazards along the KZN coast following rains.",
+      "confidence": 0.8
+    },
+    {
+      "category": "Catch",
+      "location": "Umkomaas Pier",
+      "species": [
+        "Shad"
+      ],
+      "bait_or_lure": "moving-bait",
+      "summary": "Big green shad are firing across KwaZulu-Natal from Richards Bay down to Port Shepstone and Umkomaas Pier.",
       "confidence": 0.9
     },
     {
       "category": "Catch",
-      "location": "Umkomaas",
-      "species": [
-        "Shad"
-      ],
-      "bait_or_lure": "moving-bait",
-      "summary": "Big green shad are firing across KwaZulu-Natal from Richards Bay to Port Shepstone and Umkomaas Pier.",
-      "confidence": 0.95
-    },
-    {
-      "category": "Catch",
-      "location": "Richards Bay",
-      "species": [
-        "Shad"
-      ],
-      "bait_or_lure": "moving-bait",
-      "summary": "Big green shad are actively being caught across KwaZulu-Natal from Richards Bay down to Port Shepstone.",
-      "confidence": 0.95
-    },
-    {
-      "category": "Catch",
-      "location": "Port Shepstone",
-      "species": [
-        "Shad"
-      ],
-      "bait_or_lure": "moving-bait",
-      "summary": "Shad fishing is firing actively in the Port Shepstone and broader KZN coastal areas.",
-      "confidence": 0.95
-    },
-    {
-      "category": "Catch",
-      "location": "South Africa",
+      "location": "KwaZulu-Natal",
       "species": [
         "Bronze Bream"
       ],
       "bait_or_lure": null,
-      "summary": "Bronze bream are being targeted successfully from rocky ledges and estuaries across KZN, the Wild Coast, and the Cape.",
-      "confidence": 0.9
+      "summary": "Bronze bream fishing remains a popular target from rocky ledges and estuaries across KwaZulu-Natal.",
+      "confidence": 0.85
     },
     {
       "category": "Catch",

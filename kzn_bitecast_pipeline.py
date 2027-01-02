@@ -313,6 +313,45 @@ def calculate_bite_score(spot: dict, conditions: dict, reports: List[dict]) -> i
 
     return max(0, min(100, score))
 
+from apify_client import ApifyClient
+
+def fetch_instagram_reels(apify_token: str, hashtags: List[str], limit: int = 10) -> List[str]:
+    posts = []
+    try:
+        client = ApifyClient(apify_token)
+        run_input = {
+            "hashtags": hashtags,
+            "resultsType": "reels",
+            "resultsLimit": limit,
+        }
+        run = client.actor("apify/instagram-hashtag-scraper").call(run_input=run_input)
+        for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+            caption = (item.get("caption") or "").strip()
+            url = item.get("url") or ""
+            if caption:
+                posts.append(f"Instagram Reel ({url}): {caption[:400]}")
+    except Exception as e:
+        print(f"Instagram warning: {e}")
+    return posts
+
+
+def fetch_tiktok_reels(apify_token: str, hashtags: List[str], limit: int = 10) -> List[str]:
+    posts = []
+    try:
+        client = ApifyClient(apify_token)
+        run_input = {
+            "hashtags": hashtags,
+            "resultsPerPage": limit,
+        }
+        run = client.actor("clockworks/tiktok-hashtag-scraper").call(run_input=run_input)
+        for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+            text = (item.get("text") or "").strip()
+            url = item.get("webVideoUrl") or ""
+            if text:
+                posts.append(f"TikTok ({url}): {text[:400]}")
+    except Exception as e:
+        print(f"TikTok warning: {e}")
+    return posts
 
 # ---------------------------------------------------------------------------
 # 7. Main Execution
@@ -333,6 +372,16 @@ def main():
         "https://thesardine.co.za/feed/",
         "https://www.kingfisher.co.za/feed/",
     ]
+
+    # 3. Fetch live Instagram & TikTok KZN fishing reels via Apify if token is set
+    apify_token = os.environ.get("APIFY_TOKEN")
+    if apify_token:
+        kzn_tags = ["kznfishing", "durbanfishing", "southcoastfishing", "sardinerun", "shadseason"]
+        print("Fetching live Instagram & TikTok KZN fishing reels...")
+        raw_posts.extend(fetch_instagram_reels(apify_token, kzn_tags, limit=10))
+        raw_posts.extend(fetch_tiktok_reels(apify_token, kzn_tags, limit=10))
+    else:
+        print("No APIFY_TOKEN found; skipping Instagram/TikTok fetch.")
 
     print("Fetching live KZN RSS feeds...")
     raw_posts.extend(fetch_rss_reports(rss_feeds))

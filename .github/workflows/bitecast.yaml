@@ -20,11 +20,15 @@ jobs:
 
       - name: Install dependencies
         run: pip install -r requirements.txt
+        run: pip install requests google-api-python-client google-genai apify-client
+
 
       - name: Run KZN BiteCast pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+
         run: python kzn_bitecast_pipeline.py
 
       - name: Commit updated dashboard JSON
